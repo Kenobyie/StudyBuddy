@@ -1,0 +1,36 @@
+[
+  {
+    "id": "2acbee6d-7510-41f1-b6b9-b3492ea2906f",
+    "name": "Python Programming",
+    "topic": "General",
+    "maxMembers": 100,
+    "hostId": "09093086-7d3f-4831-ae95-e3a9137081d9",
+    "members": [
+      "09093086-7d3f-4831-ae95-e3a9137081d9"
+    ],
+    "createdAt": "2025-09-29T15:39:51.268Z",
+    "messages": [
+      {
+        "id": "921a11f5-e877-4bbc-bb65-15bb95ac526c",
+        "userId": "09093086-7d3f-4831-ae95-e3a9137081d9",
+        "userName": "Jane Doe",
+        "text": "hey",
+        "createdAt": "2025-09-29T15:39:58.991Z"
+      },
+      {
+        "id": "ba423fcd-be30-412e-83df-4ac715b362e2",
+        "userId": "09093086-7d3f-4831-ae95-e3a9137081d9",
+        "userName": "Jane Doe",
+        "text": "kjndsgkj",
+        "createdAt": "2025-09-29T15:40:03.912Z"
+      },
+      {
+        "id": "c506203b-73cd-435f-a4b9-c951b6d2d4a0",
+        "userId": "09093086-7d3f-4831-ae95-e3a9137081d9",
+        "userName": "Jane Doe",
+        "text": "Can anyone help me with a doubt I'm having?",
+        "createdAt": "2025-10-01T14:25:53.126Z"
+      }
+    ]
+  }
+]

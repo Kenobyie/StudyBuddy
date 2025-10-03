@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile - Study Buddy</title>
+    <link rel="icon" type="image/jpeg" href="/assets/favicon.jpeg" />
+    <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-left">
+        <img src="/assets/r2d2.png" alt="r2d2" class="r2d2-icon" height="50" width="50">
+        <span class="brand"><a href="/">StudyBuddy</a></span>
+      </div>
+
+      <nav class="navbar-center">
+        <a class="nav-item" href="/pomodoro.html">Pomodoro Timer</a>
+        <a class="nav-item" href="/forum.html">Forums</a>
+        <a class="nav-item" href="/rooms.html">ChatRooms</a>
+      </nav>
+
+      <div class="navbar-right" style="gap:12px; align-items:center;">
+        <span id="auth-links"></span>
+        <label class="bb8-toggle" title="Toggle theme">
+          <input class="bb8-toggle__checkbox" type="checkbox" id="theme-toggle">
+          <div class="bb8-toggle__container">
+            <div class="bb8-toggle__scenery">
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="tatto-1"></div>
+              <div class="tatto-2"></div>
+              <div class="gomrassen"></div>
+              <div class="hermes"></div>
+              <div class="chenini"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+            </div>
+            <div class="bb8">
+              <div class="bb8__head-container">
+                <div class="bb8__antenna"></div>
+                <div class="bb8__antenna"></div>
+                <div class="bb8__head"></div>
+              </div>
+              <div class="bb8__body"></div>
+            </div>
+            <div class="artificial__hidden">
+              <div class="bb8__shadow"></div>
+            </div>
+          </div>
+        </label>
+        <div class="dropdown" id="notif-dropdown">
+          <button class="icon-button" title="Notifications">
+            <img src="/assets/bell-icon.png" alt="Notifications" height="30" width="24"><span id="notif-count" class="notif-badge" hidden>0</span>
+          </button>
+          <div class="dropdown-menu" id="notif-menu"><a href="#">No new notifications</a></div>
+        </div>
+        <div class="dropdown" id="profile-dropdown">
+          <div class="profile-pic" title="Profile"></div>
+          <div class="dropdown-menu">
+            <a href="/profile.html">Profile</a>
+            <a href="#" id="menu-logout">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:16px;">
+      <section class="nes-container with-title" style="max-width:720px; margin:0 auto;">
+        <h2 class="title">Profile</h2>
+        <div style="display:flex; gap:16px; align-items:center;">
+          <div id="profile-avatar" class="profile-pic" style="width:96px;height:96px; font-size:28px; border-width:3px;"></div>
+          <div>
+            <h3 id="profile-name" style="margin:0 0 6px;">—</h3>
+            <p id="profile-email" style="margin:0 0 6px; opacity:.85;">—</p>
+            <p id="profile-created" style="margin:0; opacity:.7; font-size:12px;">—</p>
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="nes-btn" href="/">Home</a>
+          <button class="nes-btn is-error" id="logout-btn">Logout</button>
+        </div>
+      </section>
+
+      <section class="nes-container with-title" style="max-width:720px; margin:16px auto 0;">
+        <h2 class="title">Notifications</h2>
+        <div id="profile-notifs" class="list"></div>
+      </section>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile.js"></script>
+  </body>
+</html>

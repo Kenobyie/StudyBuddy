@@ -1,0 +1,44 @@
+[
+  {
+    "id": "09093086-7d3f-4831-ae95-e3a9137081d9",
+    "name": "Jane Doe",
+    "email": "janedoe123@gmail.com",
+    "passwordHash": "$2a$10$e5MObzy/S7ScGIUjip6p/eby9/VrtuDEbBD4ofcE71ecTt8P7U22y",
+    "createdAt": "2025-09-29T15:39:15.613Z"
+  },
+  {
+    "id": "bd6405ca-a6c9-4911-bdc0-2961771d1bd2",
+    "name": "Jane Doe",
+    "email": "janedoe1234@gmail.com",
+    "passwordHash": "$2a$10$uTduwgFC2E2Vrm7Zc3LLCuZu/juA.Aa8RUzMST8hXqeBl2RO4Ep4q",
+    "createdAt": "2025-10-01T01:29:54.945Z"
+  },
+  {
+    "id": "a583373c-65de-4177-aed8-f344bdbb1a70",
+    "name": "Ichigo Kurosaki",
+    "email": "ichigo17@gmail.com",
+    "passwordHash": "$2a$10$kC3qMUE73cO30yE1QzYHUu.R7EF9Trg.w.ql4CBqlGMNxYQX8lqZ6",
+    "createdAt": "2025-10-01T14:32:28.675Z"
+  },
+  {
+    "id": "85b7c076-076f-4db7-8cc9-ebffd0e6e9e9",
+    "name": "Ken Nakayama",
+    "email": "nakayama@gmail.com",
+    "passwordHash": "$2a$10$kwRPR9IPCl29RzvECe2cD.o5db/rzyFfruQ8u2TSJOtqAIYgHi3H.",
+    "createdAt": "2025-10-01T14:33:09.532Z"
+  },
+  {
+    "id": "7df4bb56-15d7-40b9-bc02-f30ca278dd70",
+    "name": "Peter Griffin",
+    "email": "pumpkineaterpeter69@gmail.com",
+    "passwordHash": "$2a$10$NDKfO1IACVbqEbcuMvG53ewr4a.JSI2NRbZUfUIvCpyMJ8gHpMteu",
+    "createdAt": "2025-10-01T15:24:56.075Z"
+  },
+  {
+    "id": "900c955c-ea2e-4bc6-a4d4-0a21e9c7e54b",
+    "name": "Spencer Smith",
+    "email": "spe@gmail.com",
+    "passwordHash": "$2a$10$1shQZeuSZ5DraqC5W1nnoOS3O1Aj8DvKNzo9hneLWjhe9moxPLDwi",
+    "createdAt": "2025-10-01T15:34:53.106Z"
+  }
+]

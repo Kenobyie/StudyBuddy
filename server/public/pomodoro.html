@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pomodoro Timer - Study Buddy</title>
+  <link rel="icon" type="image/jpeg" href="/assets/favicon.jpeg" />
+  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+  <link href="https://unpkg.com/nes.css/css/nes.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      margin: 0;
+      text-align: center;
+      background: #0b0c1c url('/assets/pomodoro-bg.jpg') center/cover fixed no-repeat;
+      color: white;
+    }
+
+    #timer {
+      font-size: 3rem;
+      margin: 20px;
+    }
+
+    .controls button { margin: 5px; }
+
+    .nes-container.with-title {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+    }
+
+    #bg-video {
+      position: fixed;
+      right: 0; bottom: 0;
+      min-width: 100%; min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+
+    #settingsPanel {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      width: 270px;
+      background: #1c1c3a;
+      padding: 15px;
+      border: 2px solid #f8d000;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.8);
+      text-align: left;
+      z-index: 100;
+    }
+    #settingsPanel label { display: block; margin-bottom: 8px; }
+
+    .settings-icon {
+      position: fixed;
+      top: 80px; right: 20px;
+      background: none; border: none; cursor: pointer;
+    }
+    .settings-icon img { width: 70px; height: 70px; }
+
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background-color: #050517; padding: 10px 20px; border-bottom: 2px solid #1c1c3a;
+      font-family: 'Press Start 2P', cursive;
+    }
+    .navbar-left, .navbar-center, .navbar-right { display: flex; align-items: center; }
+    .r2d2-icon { width: 24px; height: 24px; margin-right: 10px; }
+    .brand { color: white; font-size: 18px; transition: background 0.2s, color 0.2s; padding: 4px 8px; border-radius: 6px; }
+    .brand a { color: inherit; text-decoration: none; }
+    .brand:hover { background: #f8d000; color: #000; }
+    .nav-item { color: white; margin: 0 15px; cursor: pointer; text-decoration: none; transition: background 0.2s, color 0.2s; padding: 4px 8px; border-radius: 6px; }
+    .nav-item:hover { background: #f8d000; color: #000; }
+    .icon-button { background: none; border: none; margin-right: 15px; cursor: pointer; }
+    .profile-pic { width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; margin-right: 15px; border: 2px solid #fff; }
+  </style>
+</head>
+<body>
+
+
+  <header class="navbar">
+    <div class="navbar-left">
+      <img src="/assets/r2d2.png" alt="r2d2" class="r2d2-icon" height="50" width="50">
+      <span class="brand"><a href="/">StudyBuddy</a></span>
+    </div>
+
+    <nav class="navbar-center">
+      <a class="nav-item" href="/pomodoro.html">Pomodoro Timer</a>
+      <a class="nav-item" href="/forum.html">Forums</a>
+      <a class="nav-item" href="/rooms.html">ChatRooms</a>
+    </nav>
+
+    <div class="navbar-right" style="gap:12px; align-items:center;">
+      <span id="auth-links"></span>
+      <label class="bb8-toggle" title="Toggle theme">
+        <input class="bb8-toggle__checkbox" type="checkbox" id="theme-toggle">
+        <div class="bb8-toggle__container">
+          <div class="bb8-toggle__scenery">
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="bb8-toggle__star"></div>
+            <div class="tatto-1"></div>
+            <div class="tatto-2"></div>
+            <div class="gomrassen"></div>
+            <div class="hermes"></div>
+            <div class="chenini"></div>
+            <div class="bb8-toggle__cloud"></div>
+            <div class="bb8-toggle__cloud"></div>
+            <div class="bb8-toggle__cloud"></div>
+          </div>
+          <div class="bb8">
+            <div class="bb8__head-container">
+              <div class="bb8__antenna"></div>
+              <div class="bb8__antenna"></div>
+              <div class="bb8__head"></div>
+            </div>
+            <div class="bb8__body"></div>
+          </div>
+          <div class="artificial__hidden">
+            <div class="bb8__shadow"></div>
+          </div>
+        </div>
+      </label>
+      <div class="dropdown" id="notif-dropdown">
+        <button class="icon-button" title="Notifications">
+<img src="/assets/bell-icon.png" alt="Notifications" height="30" width="24"><span id="notif-count" class="notif-badge" hidden>0</span>
+        </button>
+        <div class="dropdown-menu"><a href="#">No new notifications</a></div>
+      </div>
+      <div class="dropdown" id="profile-dropdown">
+        <div class="profile-pic" title="Profile"></div>
+        <div class="dropdown-menu">
+          <a href="/profile.html">Profile</a>
+          <a href="#" id="menu-logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nes-container is-dark with-title">
+    <p class="title">PomoDoroTimer</p>
+    <h1 class="nes-text is-primary">Pomodoro Timer</h1>
+    <div id="timer">00:25:00</div>
+
+    <div class="controls">
+      <button class="nes-btn is-success" onclick="startTimer()">Start</button>
+      <button class="nes-btn is-warning" onclick="stopTimer()">Stop</button>
+      <button class="nes-btn is-error" onclick="resetTimer()">Reset</button><br><br>
+      <button class="nes-btn is-primary" onclick="setShortBreak()">Short Break</button>
+      <button class="nes-btn is-primary" onclick="setLongBreak()">Long Break</button>
+    </div>
+  </div>
+
+  <button class="settings-icon" onclick="toggleSettings()">
+    <img src="/assets/setting-icon.png" width="100" height="100" alt="Settings">
+  </button>
+
+  <div id="settingsPanel" class="nes-container is-dark with-title">
+    <p class="title">Settings</p>
+    <label>Pomodoro: <input class="nes-input" type="number" id="pomodoroInput" value="25" min="1" max="240"> min</label>
+    <label>Short Break: <input class="nes-input" type="number" id="shortInput" value="5" min="1" max="240"> min</label>
+    <label>Long Break: <input class="nes-input" type="number" id="longInput" value="15" min="1" max="240"> min</label>
+    <label><input type="checkbox" id="autoTransition" checked> Auto switch to next session</label>
+    <button class="nes-btn is-success" onclick="applySettings()">Apply</button>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/theme.js"></script>
+  <script>
+    let timer;
+    let totalSeconds = 25 * 60;
+    let mode = 'pomodoro';
+
+    const endAudio = new Audio('/assets/5min.wav');
+    const focusAudio = new Audio('/assets/reminder.wav');
+
+    function safePlay(audio) { try { audio && audio.play && audio.play().catch(()=>{}); } catch(e){} }
+
+    function updateDisplay() {
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      document.getElementById('timer').textContent =
+        `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function clampMinutes(m) {
+      const n = parseInt(m) || 0;
+      return Math.max(1, Math.min(240, n));
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      clearInterval(timer);
+      let mins;
+      if (mode === 'pomodoro') {
+        mins = clampMinutes(document.getElementById('pomodoroInput').value || 25);
+      } else if (mode === 'short') {
+        mins = clampMinutes(document.getElementById('shortInput').value || 5);
+      } else if (mode === 'long') {
+        mins = clampMinutes(document.getElementById('longInput').value || 15);
+      }
+      totalSeconds = mins * 60;
+      updateDisplay();
+    }
+
+    async function logSessionIfNeeded(durationMinutes) {
+      if (window.API && API.token && mode === 'pomodoro') {
+        try {
+          await fetch('/api/timer/sessions', {
+            method: 'POST',
+            headers: API.headers(),
+            body: JSON.stringify({ durationMinutes, type: 'focus' })
+          });
+        } catch {}
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      const pomMinutes = clampMinutes(document.getElementById('pomodoroInput').value || 25);
+      timer = setInterval(async () => {
+        if (totalSeconds <= 0) {
+          clearInterval(timer);
+          safePlay(endAudio);
+          alert("Time's up!");
+          await logSessionIfNeeded(pomMinutes);
+
+          if (document.getElementById('autoTransition').checked) {
+            if (mode === 'pomodoro') setMode('short');
+            else if (mode === 'short') setMode('pomodoro');
+            else if (mode === 'long') setMode('pomodoro');
+            startTimer();
+          }
+          return;
+        }
+        totalSeconds--;
+
+        if (mode === 'pomodoro') {
+          const half = (parseInt(document.getElementById('pomodoroInput').value) * 60) / 2;
+          if (totalSeconds === Math.floor(half)) safePlay(focusAudio);
+          if (totalSeconds === 5 * 60) safePlay(focusAudio);
+        }
+        updateDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() { clearInterval(timer); }
+    function resetTimer() { clearInterval(timer); setMode(mode); }
+    function setShortBreak() { setMode('short'); startTimer(); }
+    function setLongBreak() { setMode('long'); startTimer(); }
+
+    function toggleSettings() {
+      const panel = document.getElementById('settingsPanel');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+    function applySettings() { setMode(mode); toggleSettings(); }
+
+    // Make the brand element reliably navigate to home
+    document.addEventListener('DOMContentLoaded', () => {
+      const brand = document.querySelector('.navbar .brand');
+      if (brand) {
+        brand.style.cursor = 'pointer';
+        brand.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.location.href = '/';
+        });
+      }
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
+    <script src="/js/pomodoro.js"></script>
+  </body>
+</html>

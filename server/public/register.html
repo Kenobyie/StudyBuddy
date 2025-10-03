@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - Study Buddy</title>
+    <link rel="icon" type="image/jpeg" href="/assets/favicon.jpeg" />
+    <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>Register</h1>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/login.html">Login</a>
+        <span class="nav-spacer"></span>
+        <label class="bb8-toggle" title="Toggle theme">
+          <input class="bb8-toggle__checkbox" type="checkbox" id="theme-toggle">
+          <div class="bb8-toggle__container">
+            <div class="bb8-toggle__scenery">
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="tatto-1"></div>
+              <div class="tatto-2"></div>
+              <div class="gomrassen"></div>
+              <div class="hermes"></div>
+              <div class="chenini"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+            </div>
+            <div class="bb8">
+              <div class="bb8__head-container">
+                <div class="bb8__antenna"></div>
+                <div class="bb8__antenna"></div>
+                <div class="bb8__head"></div>
+              </div>
+              <div class="bb8__body"></div>
+            </div>
+            <div class="artificial__hidden">
+              <div class="bb8__shadow"></div>
+            </div>
+          </div>
+        </label>
+        <div class="dropdown" id="notif-dropdown">
+<button class="icon-button" title="Notifications"><img src="/assets/bell-icon.png" alt="Notifications" height="22" width="18"><span id="notif-count" class="notif-badge" hidden>0</span></button>
+          <div class="dropdown-menu">
+            <a href="#">No new notifications</a>
+          </div>
+        </div>
+        <div class="dropdown" id="profile-dropdown">
+          <div class="profile-pic" title="Profile"></div>
+          <div class="dropdown-menu">
+            <a href="/profile.html">Profile</a>
+            <a href="#" id="menu-logout">Logout</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <form id="register-form" class="nes-container with-title" style="max-width: 480px;">
+        <h2 class="title">Create account</h2>
+        <div class="row">
+          <label>Name</label>
+          <input class="nes-input" type="text" id="name" required />
+        </div>
+        <div class="row">
+          <label>Email</label>
+          <input class="nes-input" type="email" id="email" required />
+        </div>
+        <div class="row">
+          <label>Password</label>
+          <input class="nes-input" type="password" id="password" required />
+        </div>
+        <button class="nes-btn is-primary" type="submit">Register</button>
+        <p id="register-error" class="nes-text is-error"></p>
+      </form>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

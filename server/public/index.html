@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Buddy</title>
+    <link rel="icon" type="image/jpeg" href="/assets/favicon.jpeg" />
+    <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-left">
+        <img src="/assets/r2d2.png" alt="r2d2" class="r2d2-icon" height="50" width="50">
+        <span class="brand"><a href="/">StudyBuddy</a></span>
+      </div>
+
+      <nav class="navbar-center">
+        <a class="nav-item" href="/pomodoro.html">Pomodoro Timer</a>
+        <a class="nav-item" href="/forum.html">Forums</a>
+        <a class="nav-item" href="/rooms.html">ChatRooms</a>
+      </nav>
+
+      <div class="navbar-right" style="gap:12px; align-items:center;">
+        <span id="auth-links"></span>
+        <label class="bb8-toggle" title="Toggle theme">
+          <input class="bb8-toggle__checkbox" type="checkbox" id="theme-toggle">
+          <div class="bb8-toggle__container">
+            <div class="bb8-toggle__scenery">
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="bb8-toggle__star"></div>
+              <div class="tatto-1"></div>
+              <div class="tatto-2"></div>
+              <div class="gomrassen"></div>
+              <div class="hermes"></div>
+              <div class="chenini"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+              <div class="bb8-toggle__cloud"></div>
+            </div>
+            <div class="bb8">
+              <div class="bb8__head-container">
+                <div class="bb8__antenna"></div>
+                <div class="bb8__antenna"></div>
+                <div class="bb8__head"></div>
+              </div>
+              <div class="bb8__body"></div>
+            </div>
+            <div class="artificial__hidden">
+              <div class="bb8__shadow"></div>
+            </div>
+          </div>
+        </label>
+        <div class="dropdown" id="notif-dropdown">
+          <button class="icon-button" title="Notifications">
+            <img src="/assets/bell-icon.png" alt="Notifications" height="30" width="24"><span id="notif-count" class="notif-badge" hidden>0</span>
+          </button>
+          <div class="dropdown-menu"><a href="#">No new notifications</a></div>
+        </div>
+        <div class="dropdown" id="profile-dropdown">
+          <div class="profile-pic" title="Profile"></div>
+          <div class="dropdown-menu">
+            <a href="/profile.html">Profile</a>
+            <a href="#" id="menu-logout">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h2 id="welcome-title">All-in-one study companion</h2>
+            <section class="message" style="display: flex; align-items: center; gap: 20px; padding: 20px;">
+      <img src="Assets/r2d2.png" alt="R2D2" class="nes-avatar" style="width: 100px; height: 100px; flex-shrink: 0;">
+      <div class="nes-balloon from-left" style="margin: 0; min-height: 60px;">
+        <span id="greeting-text" style="font-family:'Press Start 2P','Noto Sans','Noto Sans JP','Noto Sans Symbols 2','Segoe UI Symbol',system-ui,sans-serif;"></span>
+      </div>
+    </section>
+<script>
+const greetings = [
+  "Beep boop! Ready to study?",
+  "Let's ace this session!",
+  "R2D2 wishes you a productive day!",
+  "May the focus be with you!",
+  "Charging up your motivation!",
+  "Time to conquer your tasks!",
+  "Hello, human! Let's get to work!",
+  "Stay sharp, stay awesome!",
+  "Your study buddy is here!",
+  "Let's make today count!"
+];
+
+const foreignTextSamples = [
+  "ジャグクンフル",
+  "ΔΩ≈ç√∫˜µ≤≥÷",
+  "你好，准备好了吗？",
+  "ЖжЁёЫыЪъ",
+  "नमस्ते",
+  "𓂀𓆣𓅓𓊃"
+];
+
+function toGraphemes(str) {
+  try {
+    const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    return Array.from(seg.segment(str), s => s.segment);
+  } catch {
+    return Array.from(str);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const el = document.getElementById('greeting-text');
+  if (el) {
+    el.setAttribute('data-scripts-greeting', '1');
+
+    const englishText = greetings[Math.floor(Math.random() * greetings.length)];
+    const foreignText = foreignTextSamples[Math.floor(Math.random() * foreignTextSamples.length)];
+
+    const typingDelay = 80;
+    const transitionDelay = 100;
+
+    const foreignG = toGraphemes(foreignText);
+    const englishG = toGraphemes(englishText);
+
+    let i = 0;
+    function typeForeign() {
+      if (i < foreignG.length) {
+        el.textContent += foreignG[i++];
+        setTimeout(typeForeign, typingDelay);
+      } else {
+        setTimeout(() => {
+          el.textContent = "";
+          typeEnglish();
+        }, transitionDelay);
+      }
+    }
+
+    let j = 0;
+    function typeEnglish() {
+      if (j < englishG.length) {
+        el.textContent += englishG[j++];
+        setTimeout(typeEnglish, typingDelay);
+      }
+    }
+
+    typeForeign();
+  }
+});
+</script>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="page-title">• Continue Your Progress...</h3>
+        <div class="feature-grid">
+          <a class="feature-card" href="/pomodoro.html">
+            <div class="thumb" style="background-image:url('https://infographicnow.com/wp-content/uploads/2021/02/pixel-art-gif-Captivating-Pixel-Art-Scenes.gif')"></div>
+            <div class="body"><span>Pomodoro Timer</span></div>
+          </a>
+          <a class="feature-card" href="/forum.html">
+            <div class="thumb" style="background-image:url('https://trancentral.tv/wp-content/uploads/2016/05/10_void_animated.gif')"></div>
+            <div class="body"><span>Forums</span></div>
+          </a>
+          <a class="feature-card" href="/rooms.html">
+            <div class="thumb" style="background-image:url('https://media0.giphy.com/media/NKEt9elQ5cR68/giphy.gif')"></div>
+            <div class="body"><span>Study Rooms</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="nes-container with-title" style="margin-top:1rem;">
+        <h2 class="title">Recent Posts</h2>
+        <div id="home-posts" class="list"></div>
+      </section>
+
+      <section class="nes-container with-title" style="margin-top:1rem;">
+        <h2 class="title">Available Rooms</h2>
+        <div id="home-rooms" class="list"></div>
+      </section>
+
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/home.js"></script>
+  </body>
+</html>
